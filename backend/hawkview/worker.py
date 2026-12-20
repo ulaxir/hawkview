@@ -1,5 +1,7 @@
 from hawkview.check import check
 from hawkview.db import save
+import time
+import psycopg
 
 URLS = (
     "https://ulaxir.github.io",
@@ -7,5 +9,12 @@ URLS = (
     "https://this-domain-does-not-exist.invalid",
 )
 
-for url in URLS:
-    save(check(url))
+while True:
+    for url in URLS:
+        result = check(url)
+        try:
+            save(result)
+        except psycopg.OperationalError as e:
+            print(f"Error saving result for {result.url}: {e}")
+        print(f"{result.url} up={result.is_up} {result.status_code}")
+    time.sleep(5)  # Wait 5 sec before checking again
