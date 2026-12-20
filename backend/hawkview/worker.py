@@ -17,4 +17,4 @@ while True:
         except psycopg.OperationalError as e:
             print(f"Error saving result for {result.url}: {e}")
         print(f"{result.url} up={result.is_up} {result.status_code}")
-    time.sleep(5)  # Wait 5 sec before checking again
+    time.sleep(60)  # Wait 1 minute before checking again
