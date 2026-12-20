@@ -1,7 +1,8 @@
 from dataclasses import dataclass
+import time
+import httpx
 
-
-@dataclass
+@dataclass#sirve para crear una clase que solo guarda datos
 class CheckResult:
     url: str
     is_up: bool
@@ -12,8 +13,23 @@ class CheckResult:
 
 def check(url: str) -> CheckResult:
     """Request a URL once and report whether it is up. Must never raise."""
-    raise NotImplementedError  # TODO: phase 1
-
+    try:
+        inicio = time.perf_counter()
+        response = httpx.get(url, timeout=10, follow_redirects=True)
+        segundos = time.perf_counter() - inicio
+    except httpx.RequestError as e:
+        return CheckResult(
+            url=url,
+            is_up=False,
+            status_code=None,
+            response_ms=None,
+            error=str(e),)
+    return CheckResult(
+            url=url,
+            is_up=response.status_code >= 200 and response.status_code < 300,
+            status_code=response.status_code,
+            response_ms=segundos*1000,
+            error=None,)
 
 if __name__ == "__main__":
     for url in (
