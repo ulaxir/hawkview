@@ -1,4 +1,4 @@
-# Palantir
+# Hawkview
 
 A self-hosted monitor that checks whether websites are up, keeps their history and sends an alert when one goes down.
 
@@ -22,5 +22,5 @@ cd backend
 python -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
-python -m palantir.check
+python -m hawkview.check
 ```
